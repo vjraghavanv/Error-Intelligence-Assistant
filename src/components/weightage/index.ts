@@ -1,0 +1,1 @@
+export { StandardWeightageCalculator } from './WeightageCalculator';

@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI-Powered Error Intelligence — Consolidated Report</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background:#fff; color:#222; padding:24px; }
+    h1 { color:#4a148c; }
+    .summary { background:#f3e8ff; padding:16px; border-radius:8px; margin-bottom:18px; }
+    .group { border-left:6px solid #4a148c; padding:12px; margin:12px 0; background:#faf7ff; border-radius:6px; }
+    .error { padding:12px; border:1px solid #e6d9ff; margin:10px 0; border-radius:6px; background:#fff; }
+    .meta { font-size:0.9em; color:#555; }
+    pre { background:#f6f6f6; padding:8px; overflow:auto; border-radius:4px; }
+    .sev-error { color:#b00020; font-weight:700; }
+    .sev-fatal { color:#7a0033; font-weight:700; }
+    .sev-warn { color:#b07a00; font-weight:700; }
+    .recommend { background:#fff9e6; padding:8px; border-radius:4px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <h1>AI-Powered Error Intelligence Assistant — Consolidated Report</h1>
+
+  <div class="summary">
+    <p><strong>Generated:</strong> 2024-12-07T12:00:00Z</p>
+    <p><strong>Total distinct error entries:</strong> 8</p>
+    <p><strong>Top grouped issues:</strong> Database Connection Failures (3), Payment Gateway Timeouts (1), Authentication Failures (1), File Upload Errors (1), Cache Evictions (1), API Rate Limit (1)</p>
+    <p><strong>Action items:</strong> Investigate DB connectivity and network; escalate payment gateway SLA; add retry logic and circuit breakers.</p>
+  </div>
+
+  <div class="group">
+    <h3>Group A — Database Connection Failures (Count: 3)</h3>
+
+    <div class="error">
+      <h4>Error 1: Database Connection Failed</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-error">error</span>  &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T10:30:00Z &nbsp;|&nbsp; <strong>Environment:</strong> production &nbsp;|&nbsp; <strong>Component:</strong> database</p>
+      <p><strong>Message:</strong> Unable to connect to database server at db-prod.internal:5432</p>
+      <pre>Error: Connection timeout
+    at Database.connect (database.js:45:12)
+    at Server.start (server.js:23:8)
+    at main (index.js:10:5)</pre>
+      <p><strong>Occurrences:</strong> 3 in last 10 min</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> Network partition or DB overload; missing connection pool backoff. <br>
+        <strong>Recommended fix:</strong> Check DB instance health and connection limits; add exponential retry and circuit breaker; review recent deploys.
+      </div>
+    </div>
+
+    <div class="error">
+      <h4>Error 2: Database Connection Failed (replica)</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-error">error</span>  &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T10:32:00Z &nbsp;|&nbsp; <strong>Component:</strong> database</p>
+      <p><strong>Message:</strong> Unable to connect to database server at db-replica.internal:5432</p>
+      <pre>Error: Connection timeout
+    at Database.connect (database.js:45:12)
+    at Server.start (server.js:23:8)</pre>
+      <p><strong>Occurrences:</strong> 2 in last 15 min</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> Load spike causing replica lag. <br>
+        <strong>Recommended fix:</strong> Scale read replicas; raise connection limit temporarily; add alert for replica lag.
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Group B — Payment Processing & Gateway (Count: 1)</h3>
+    <div class="error">
+      <h4>Error 3: Payment Processing Failed</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-fatal">fatal</span> &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T10:33:00Z &nbsp;|&nbsp; <strong>Component:</strong> payment</p>
+      <p><strong>Message:</strong> Payment gateway timeout - transaction failed for user user456</p>
+      <pre>Error: Gateway timeout
+    at PaymentService.process (payment.js:120:18)
+    at CheckoutController.complete (checkout.js:89:12)
+    at Router.handle (router.js:56:7)</pre>
+      <p><strong>Occurrences:</strong> 1 (high impact)</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> Third-party gateway latency or network blip. <br>
+        <strong>Recommended fix:</strong> Implement async payment retry and user-friendly retry UI; open ticket with gateway provider; add fallback payment provider.
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Group C — Authentication & Authorization (Count: 1)</h3>
+    <div class="error">
+      <h4>Error 4: Authentication Failed</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-error">error</span> &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T10:31:00Z &nbsp;|&nbsp; <strong>Component:</strong> auth &nbsp;|&nbsp; <strong>User:</strong> user123</p>
+      <p><strong>Message:</strong> Invalid authentication token</p>
+      <pre>Error: Authentication failed
+    at AuthService.verify (auth.js:78:15)
+    at Middleware.authenticate (middleware.js:34:10)
+    at Router.handle (router.js:56:7)</pre>
+      <p><strong>Occurrences:</strong> 5 (multiple clients)</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> Token signing key rotation mismatch; expired tokens. <br>
+        <strong>Recommended fix:</strong> Verify key rotation timeline; add better error code for expired token; communicate forced sign-out if necessary.
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Group D — File Upload / Storage (Count: 1)</h3>
+    <div class="error">
+      <h4>Error 5: File Upload Failed</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-warn">warning</span> &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T11:05:00Z &nbsp;|&nbsp; <strong>Component:</strong> storage &nbsp;|&nbsp; <strong>User:</strong> user789</p>
+      <p><strong>Message:</strong> S3 upload returned 403 (AccessDenied) while uploading invoice_2024_11.pdf</p>
+      <pre>Error: AccessDenied
+    at S3Client.putObject (s3.js:90:20)
+    at UploadService.save (upload.js:32:10)</pre>
+      <p><strong>Occurrences:</strong> 6 sporadic failures</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> IAM policy misconfiguration or expiring credentials for service role. <br>
+        <strong>Recommended fix:</strong> Rotate/validate service credentials; audit IAM policies; add retry with credential refresh.
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Group E — Cache Evictions (Count: 1)</h3>
+    <div class="error">
+      <h4>Error 6: Cache Miss Surge / Eviction</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-warn">warning</span> &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T11:10:00Z &nbsp;|&nbsp; <strong>Component:</strong> cache</p>
+      <p><strong>Message:</strong> Redis eviction policy triggered - keys evicted at high rate</p>
+      <pre>Error: OOM command not allowed
+    at RedisClient.handle (redis.js:52:8)
+    at CacheLayer.get (cache.js:30:6)</pre>
+      <p><strong>Occurrences:</strong> Continuous for 8 mins</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> Memory pressure due to sudden traffic spike or large TTL misconfiguration. <br>
+        <strong>Recommended fix:</strong> Increase Redis memory or change eviction policy; add cache warming or tiered cache.
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Group F — API Rate Limit / Throttling (Count: 1)</h3>
+    <div class="error">
+      <h4>Error 7: External API Rate Limit Exceeded</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-error">error</span> &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T11:22:00Z &nbsp;|&nbsp; <strong>Component:</strong> integrations-payment</p>
+      <p><strong>Message:</strong> 429 Too Many Requests received from partner API</p>
+      <pre>Error: 429 Too Many Requests
+    at HttpClient.request (http.js:85:12)
+    at PartnerService.call (partner.js:40:7)</pre>
+      <p><strong>Occurrences:</strong> 12 in last 30 minutes</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> Bulk parallel requests or missing backoff. <br>
+        <strong>Recommended fix:</strong> Add exponential backoff and rate-limiter; batch requests where possible; monitor partner SLA.
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <h3>Group G — Background Job Failure (Count: 1)</h3>
+    <div class="error">
+      <h4>Error 8: Background Worker Crash</h4>
+      <p class="meta"><strong>Level:</strong> <span class="sev-error">error</span> &nbsp;|&nbsp; <strong>Time:</strong> 2024-12-07T11:40:00Z &nbsp;|&nbsp; <strong>Component:</strong> worker</p>
+      <p><strong>Message:</strong> Unhandled exception in order processing job</p>
+      <pre>Error: TypeError: Cannot read property 'id' of undefined
+    at OrderProcessor.process (orderProcessor.js:210:22)
+    at Worker.run (worker.js:78:5)</pre>
+      <p><strong>Occurrences:</strong> 4 job failures</p>
+      <div class="recommend">
+        <strong>Likely root cause:</strong> Null input validation missing for certain message payloads. <br>
+        <strong>Recommended fix:</strong> Add input validation and defensive coding; add DLQ handling and alerting.
+      </div>
+    </div>
+  </div>
+
+  <hr />
+  <p><strong>Summary Actions (Top 5):</strong></p>
+  <ol>
+    <li>Investigate DB instance health & network path; add DB connection pool limits and retries.</li>
+    <li>Contact payment gateway; add async retry & fallback provider.</li>
+    <li>Audit IAM/S3 credentials and add auto-refresh for upload service.</li>
+    <li>Increase cache capacity and adjust eviction policies.</li>
+    <li>Add rate-limiting/backoff for partner API calls and improve worker validation.</li>
+  </ol>
+</body>
+</html>

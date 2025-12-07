@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Error Log</title>
+</head>
+<body>
+    <h1>Application Error Report</h1>
+    
+    <div class="error">
+        <h2>Error 1: Database Connection Failed</h2>
+        <p><strong>Level:</strong> error</p>
+        <p><strong>Time:</strong> 2024-12-07T10:30:00Z</p>
+        <p><strong>Message:</strong> Unable to connect to database server at localhost:5432</p>
+        <pre class="stack-trace">
+Error: Connection timeout
+    at Database.connect (database.js:45:12)
+    at Server.start (server.js:23:8)
+    at main (index.js:10:5)
+        </pre>
+        <p><strong>Environment:</strong> production</p>
+        <p><strong>Component:</strong> database</p>
+    </div>
+
+    <div class="error">
+        <h2>Error 2: Authentication Failed</h2>
+        <p><strong>Level:</strong> error</p>
+        <p><strong>Time:</strong> 2024-12-07T10:31:00Z</p>
+        <p><strong>Message:</strong> Invalid authentication token</p>
+        <pre class="stack-trace">
+Error: Authentication failed
+    at AuthService.verify (auth.js:78:15)
+    at Middleware.authenticate (middleware.js:34:10)
+    at Router.handle (router.js:56:7)
+        </pre>
+        <p><strong>Environment:</strong> production</p>
+        <p><strong>Component:</strong> auth</p>
+        <p><strong>User:</strong> user123</p>
+    </div>
+
+    <div class="error">
+        <h2>Error 3: Database Connection Failed</h2>
+        <p><strong>Level:</strong> error</p>
+        <p><strong>Time:</strong> 2024-12-07T10:32:00Z</p>
+        <p><strong>Message:</strong> Unable to connect to database server at localhost:5432</p>
+        <pre class="stack-trace">
+Error: Connection timeout
+    at Database.connect (database.js:45:12)
+    at Server.start (server.js:23:8)
+    at main (index.js:10:5)
+        </pre>
+        <p><strong>Environment:</strong> production</p>
+        <p><strong>Component:</strong> database</p>
+    </div>
+
+    <div class="error">
+        <h2>Error 4: Payment Processing Failed</h2>
+        <p><strong>Level:</strong> fatal</p>
+        <p><strong>Time:</strong> 2024-12-07T10:33:00Z</p>
+        <p><strong>Message:</strong> Payment gateway timeout - transaction failed</p>
+        <pre class="stack-trace">
+Error: Gateway timeout
+    at PaymentService.process (payment.js:120:18)
+    at CheckoutController.complete (checkout.js:89:12)
+    at Router.handle (router.js:56:7)
+        </pre>
+        <p><strong>Environment:</strong> production</p>
+        <p><strong>Component:</strong> payment</p>
+        <p><strong>User:</strong> user456</p>
+    </div>
+</body>
+</html>

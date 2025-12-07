@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error Intelligence Analysis Report</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    header {
+      border-bottom: 3px solid #2c3e50;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #34495e;
+      font-size: 1.8em;
+      margin-top: 30px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #ecf0f1;
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      color: #2c3e50;
+      font-size: 1.3em;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      color: #34495e;
+      font-size: 1.1em;
+      margin-top: 15px;
+      margin-bottom: 10px;
+    }
+
+    .timestamp {
+      color: #7f8c8d;
+      font-size: 0.9em;
+    }
+
+    .overview {
+      background-color: #ecf0f1;
+      padding: 20px;
+      border-radius: 6px;
+      margin-bottom: 30px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .metric {
+      background-color: white;
+      padding: 15px;
+      border-radius: 4px;
+      border-left: 4px solid #3498db;
+    }
+
+    .metric .label {
+      font-weight: 600;
+      color: #7f8c8d;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .metric .value {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .metric .value.critical {
+      color: #e74c3c;
+    }
+
+    .issue {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-left: 5px solid #3498db;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+
+    .issue.severity-critical {
+      border-left-color: #e74c3c;
+      background-color: #fef5f5;
+    }
+
+    .issue.severity-high {
+      border-left-color: #e67e22;
+      background-color: #fef9f5;
+    }
+
+    .issue.severity-medium {
+      border-left-color: #f39c12;
+      background-color: #fffbf5;
+    }
+
+    .issue.severity-low {
+      border-left-color: #95a5a6;
+    }
+
+    .issue-details {
+      margin: 10px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.85em;
+      font-weight: 600;
+      margin-right: 8px;
+      margin-bottom: 5px;
+    }
+
+    .badge.severity {
+      background-color: #3498db;
+      color: white;
+    }
+
+    .badge.priority {
+      background-color: #9b59b6;
+      color: white;
+    }
+
+    .badge.weightage {
+      background-color: #1abc9c;
+      color: white;
+    }
+
+    .summary {
+      color: #555;
+      margin: 10px 0;
+    }
+
+    .impact {
+      color: #666;
+      font-size: 0.95em;
+      margin-top: 10px;
+    }
+
+    .recommendations ol {
+      padding-left: 25px;
+    }
+
+    .recommendations li {
+      margin-bottom: 10px;
+      line-height: 1.8;
+    }
+
+    .detail-group {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+
+    .detail-scoring {
+      background-color: white;
+      padding: 15px;
+      border-radius: 4px;
+      margin: 15px 0;
+    }
+
+    .detail-scoring p {
+      margin-bottom: 5px;
+    }
+
+    .detail-patterns, .detail-root-causes {
+      margin-top: 15px;
+    }
+
+    .detail-patterns ul, .detail-root-causes ul {
+      padding-left: 25px;
+    }
+
+    .detail-patterns li, .detail-root-causes li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 2px solid #ecf0f1;
+      text-align: center;
+      color: #7f8c8d;
+      font-size: 0.9em;
+    }
+
+    @media print {
+      body {
+        background-color: white;
+        padding: 0;
+      }
+
+      .container {
+        box-shadow: none;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Error Intelligence Analysis Report</h1>
+      <p class="timestamp">Generated: 7/12/2025, 4:03:11 pm</p>
+    </header>
+
+    <section class="overview">
+      <h2>Overview</h2>
+      <div class="metrics">
+        <div class="metric"><span class="label">Total Errors:</span> <span class="value">30</span></div>
+        <div class="metric"><span class="label">Failure Groups:</span> <span class="value">7</span></div>
+        <div class="metric"><span class="label">Critical Issues:</span> <span class="value critical">3</span></div>
+        <div class="metric"><span class="label">Average Weightage:</span> <span class="value">65.46</span></div>
+      </div>
+    </section>
+
+    <section class="top-issues">
+      <h2>Top Issues</h2>
+      <div class="issue severity-high">
+        <h3>[8x] Error 4: Authentication Failed</h3>
+        <div class="issue-details">
+          <span class="badge severity">high</span>
+          <span class="badge priority">P0</span>
+          <span class="badge weightage">Weightage: 78.75</span>
+        </div>
+        <p class="summary">8 occurrences • high severity • P0 priority • affects operational, user_experience</p>
+        <p class="impact"><strong>Business Impact:</strong> Severe impact on business operations. Affects: operational systems and services, user experience (8 affected instances), revenue-generating operations, security and access control.</p>
+      </div>
+      <div class="issue severity-high">
+        <h3>[2x] Error: Authentication failed (in auth.js)</h3>
+        <div class="issue-details">
+          <span class="badge severity">high</span>
+          <span class="badge priority">P1</span>
+          <span class="badge weightage">Weightage: 71.25</span>
+        </div>
+        <p class="summary">2 occurrences • high severity • P1 priority • affects security, user_experience</p>
+        <p class="impact"><strong>Business Impact:</strong> Severe impact on business operations. Affects: security and access control, user experience (2 affected instances).</p>
+      </div>
+      <div class="issue severity-high">
+        <h3>[2x] Error: Gateway timeout (in payment.js)</h3>
+        <div class="issue-details">
+          <span class="badge severity">high</span>
+          <span class="badge priority">P1</span>
+          <span class="badge weightage">Weightage: 71.25</span>
+        </div>
+        <p class="summary">2 occurrences • high severity • P1 priority • affects revenue, user_experience</p>
+        <p class="impact"><strong>Business Impact:</strong> Severe impact on business operations. Affects: revenue-generating operations, user experience (2 affected instances).</p>
+      </div>
+      <div class="issue severity-medium">
+        <h3>[6x] Token signing key rotation mismatch; expired tokens.</h3>
+        <div class="issue-details">
+          <span class="badge severity">medium</span>
+          <span class="badge priority">P1</span>
+          <span class="badge weightage">Weightage: 67.00</span>
+        </div>
+        <p class="summary">6 occurrences • medium severity • P1 priority • affects revenue, user_experience</p>
+        <p class="impact"><strong>Business Impact:</strong> Significant impact on business operations. Affects: revenue-generating operations, user experience (6 affected instances).</p>
+      </div>
+      <div class="issue severity-medium">
+        <h3>Database Connection Failures (3), Payment Gateway Timeouts (1), Authenticatio...</h3>
+        <div class="issue-details">
+          <span class="badge severity">medium</span>
+          <span class="badge priority">P2</span>
+          <span class="badge weightage">Weightage: 60.00</span>
+        </div>
+        <p class="summary">1 occurrence • medium severity • P2 priority • affects revenue, user_experience</p>
+        <p class="impact"><strong>Business Impact:</strong> Severe impact on business operations. Affects: revenue-generating operations, user experience (1 affected instances), security and access control, operational systems and services.</p>
+      </div>
+      <div class="issue severity-medium">
+        <h3>[9x] Error 5: File Upload Failed</h3>
+        <div class="issue-details">
+          <span class="badge severity">medium</span>
+          <span class="badge priority">P1</span>
+          <span class="badge weightage">Weightage: 58.00</span>
+        </div>
+        <p class="summary">9 occurrences • medium severity • P1 priority • affects operational</p>
+        <p class="impact"><strong>Business Impact:</strong> Moderate impact on business operations. Affects: operational systems and services.</p>
+      </div>
+      <div class="issue severity-medium">
+        <h3>[2x] Error: Connection timeout (in database.js)</h3>
+        <div class="issue-details">
+          <span class="badge severity">medium</span>
+          <span class="badge priority">P2</span>
+          <span class="badge weightage">Weightage: 52.00</span>
+        </div>
+        <p class="summary">2 occurrences • medium severity • P2 priority • affects operational, user_experience</p>
+        <p class="impact"><strong>Business Impact:</strong> Moderate impact on business operations. Affects: operational systems and services, user experience (2 affected instances).</p>
+      </div>
+    </section>
+
+    <section class="recommendations">
+      <h2>Recommendations</h2>
+      <ol>
+        <li>Recent deployment or configuration change caused multiple failures: Review recent deployments and rollback if necessary</li>
+        <li>Resource exhaustion or capacity issue during spike: Check system resource utilization (CPU, memory, disk)</li>
+        <li>Primary failure triggered 3 cascading failures: Focus on resolving the primary failure first</li>
+        <li>Primary failure triggered 2 cascading failures: Focus on resolving the primary failure first</li>
+        <li>Review recent deployments and configuration changes for temporal error spikes</li>
+        <li>Prioritize resolution of 3 critical issues</li>
+      </ol>
+    </section>
+
+    <section class="details">
+      <h2>Detailed Analysis</h2>
+      <div class="detail-group" id="group-7a41dcbdab9c20a6">
+        <h3>[8x] Error 4: Authentication Failed</h3>
+        <div class="detail-scoring">
+          <p><strong>Severity:</strong> high</p>
+          <p><strong>Priority:</strong> P0</p>
+          <p><strong>Weightage:</strong> 78.75</p>
+        </div>
+        <div class="detail-patterns">
+          <h4>Related Patterns</h4>
+          <ul>
+            <li><strong>temporal:</strong> Spike of 22 errors across 7 groups within 0s</li>
+            <li><strong>temporal:</strong> Spike of 4 errors across 4 groups within 180s</li>
+            <li><strong>cascading:</strong> Potential cascading failure: [2x] Error: Connection timeout (in database.js) may have triggered 3 subsequent failures</li>
+            <li><strong>cascading:</strong> Potential cascading failure: [2x] Error: Authentication failed (in auth.js) may have triggered 2 subsequent failures</li>
+          </ul>
+        </div>
+        <div class="detail-root-causes">
+          <h4>Root Causes</h4>
+          <ul>
+            <li><strong>Confidence 95%:</strong> Recent deployment or configuration change caused multiple failures</li>
+            <li><strong>Confidence 85%:</strong> Resource exhaustion or capacity issue during spike</li>
+            <li><strong>Confidence 85%:</strong> Primary failure triggered 3 cascading failures</li>
+            <li><strong>Confidence 80%:</strong> Primary failure triggered 2 cascading failures</li>
+          </ul>
+        </div>
+      </div>
+      <div class="detail-group" id="group-70c5667d51cd4c9f">
+        <h3>[2x] Error: Authentication failed (in auth.js)</h3>
+        <div class="detail-scoring">
+          <p><strong>Severity:</strong> high</p>
+          <p><strong>Priority:</strong> P1</p>
+          <p><strong>Weightage:</strong> 71.25</p>
+        </div>
+        <div class="detail-patterns">
+          <h4>Related Patterns</h4>
+          <ul>
+            <li><strong>temporal:</strong> Spike of 22 errors across 7 groups within 0s</li>
+            <li><strong>temporal:</strong> Spike of 4 errors across 4 groups within 180s</li>
+            <li><strong>cascading:</strong> Potential cascading failure: [2x] Error: Connection timeout (in database.js) may have triggered 3 subsequent failures</li>
+            <li><strong>cascading:</strong> Potential cascading failure: [2x] Error: Authentication failed (in auth.js) may have triggered 2 subsequent failures</li>
+          </ul>
+        </div>
+        <div class="detail-root-causes">
+          <h4>Root Causes</h4>
+          <ul>
+            <li><strong>Confidence 95%:</strong> Recent deployment or configuration change caused multiple failures</li>
+            <li><strong>Confidence 85%:</strong> Resource exhaustion or capacity issue during spike</li>
+            <li><strong>Confidence 85%:</strong> Primary failure triggered 3 cascading failures</li>
+            <li><strong>Confidence 80%:</strong> Primary failure triggered 2 cascading failures</li>
+          </ul>
+        </div>
+      </div>
+      <div class="detail-group" id="group-db803e3e2cc86d8f">
+        <h3>[2x] Error: Gateway timeout (in payment.js)</h3>
+        <div class="detail-scoring">
+          <p><strong>Severity:</strong> high</p>
+          <p><strong>Priority:</strong> P1</p>
+          <p><strong>Weightage:</strong> 71.25</p>
+        </div>
+        <div class="detail-patterns">
+          <h4>Related Patterns</h4>
+          <ul>
+            <li><strong>temporal:</strong> Spike of 22 errors across 7 groups within 0s</li>
+            <li><strong>temporal:</strong> Spike of 4 errors across 4 groups within 180s</li>
+            <li><strong>cascading:</strong> Potential cascading failure: [2x] Error: Connection timeout (in database.js) may have triggered 3 subsequent failures</li>
+            <li><strong>cascading:</strong> Potential cascading failure: [2x] Error: Authentication failed (in auth.js) may have triggered 2 subsequent failures</li>
+          </ul>
+        </div>
+        <div class="detail-root-causes">
+          <h4>Root Causes</h4>
+          <ul>
+            <li><strong>Confidence 95%:</strong> Recent deployment or configuration change caused multiple failures</li>
+            <li><strong>Confidence 85%:</strong> Resource exhaustion or capacity issue during spike</li>
+            <li><strong>Confidence 85%:</strong> Primary failure triggered 3 cascading failures</li>
+            <li><strong>Confidence 80%:</strong> Primary failure triggered 2 cascading failures</li>
+          </ul>
+        </div>
+      </div>
+      <div class="detail-group" id="group-6dacf72c946ea797">
+        <h3>[6x] Token signing key rotation mismatch; expired tokens.</h3>
+        <div class="detail-scoring">
+          <p><strong>Severity:</strong> medium</p>
+          <p><strong>Priority:</strong> P1</p>
+          <p><strong>Weightage:</strong> 67.00</p>
+        </div>
+        <div class="detail-patterns">
+          <h4>Related Patterns</h4>
+          <ul>
+            <li><strong>temporal:</strong> Spike of 22 errors across 7 groups within 0s</li>
+          </ul>
+        </div>
+        <div class="detail-root-causes">
+          <h4>Root Causes</h4>
+          <ul>
+            <li><strong>Confidence 95%:</strong> Recent deployment or configuration change caused multiple failures</li>
+            <li><strong>Confidence 85%:</strong> Resource exhaustion or capacity issue during spike</li>
+          </ul>
+        </div>
+      </div>
+      <div class="detail-group" id="group-760073bc218edfb5">
+        <h3>Database Connection Failures (3), Payment Gateway Timeouts (1), Authenticatio...</h3>
+        <div class="detail-scoring">
+          <p><strong>Severity:</strong> medium</p>
+          <p><strong>Priority:</strong> P2</p>
+          <p><strong>Weightage:</strong> 60.00</p>
+        </div>
+        <div class="detail-patterns">
+          <h4>Related Patterns</h4>
+          <ul>
+            <li><strong>temporal:</strong> Spike of 22 errors across 7 groups within 0s</li>
+          </ul>
+        </div>
+        <div class="detail-root-causes">
+          <h4>Root Causes</h4>
+          <ul>
+            <li><strong>Confidence 95%:</strong> Recent deployment or configuration change caused multiple failures</li>
+            <li><strong>Confidence 85%:</strong> Resource exhaustion or capacity issue during spike</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Error Intelligence Assistant - Automated Error Analysis</p>
+    </footer>
+  </div>
+</body>
+</html>

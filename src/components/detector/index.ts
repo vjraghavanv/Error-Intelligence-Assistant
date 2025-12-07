@@ -1,0 +1,1 @@
+export { StandardPatternDetector } from './PatternDetector';

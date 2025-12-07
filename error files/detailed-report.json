@@ -1,0 +1,1427 @@
+{
+  "groups": [
+    {
+      "id": "ea457e403b2f5bed",
+      "label": "[5x] Error 3: Database Connection Failed",
+      "errors": [
+        {
+          "id": "error-1765101425033-3",
+          "message": "Error 1: Database Connection Failed",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.033Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "e7ae2008e4c714c2"
+        },
+        {
+          "id": "error-1765101425035-11",
+          "message": "Error 3: Database Connection Failed",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.035Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "e7ae2008e4c714c2"
+        },
+        {
+          "id": "error-1765101425034-7",
+          "message": "Error 2: Authentication Failed",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.034Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "f0ff50c6dc80c7e1"
+        },
+        {
+          "id": "error-1765101425035-15",
+          "message": "Error 4: Payment Processing Failed",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.035Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "b63c5285d36a8937"
+        },
+        {
+          "id": "error-1765101425035-16",
+          "message": "Payment gateway timeout - transaction failed",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.035Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "e21058f3f42dffd8"
+        }
+      ],
+      "commonFingerprint": "6e182858e7db3137",
+      "representativeError": {
+        "id": "error-1765101425035-11",
+        "message": "Error 3: Database Connection Failed",
+        "stackTrace": [],
+        "timestamp": "2025-12-07T09:57:05.035Z",
+        "level": "error",
+        "sourceType": "test",
+        "context": {
+          "metadata": {}
+        },
+        "fingerprint": "e7ae2008e4c714c2"
+      },
+      "count": 5
+    },
+    {
+      "id": "efefe5711ed2e65f",
+      "label": "[2x] Error: Gateway timeout (in payment.js)",
+      "errors": [
+        {
+          "id": "error-1765101425035-14",
+          "message": "Error 4: Payment Processing Failed",
+          "stackTrace": [
+            {
+              "function": "PaymentService.process",
+              "file": "payment.js",
+              "line": 120,
+              "column": 18
+            },
+            {
+              "function": "CheckoutController.complete",
+              "file": "checkout.js",
+              "line": 89,
+              "column": 12
+            },
+            {
+              "function": "Router.handle",
+              "file": "router.js",
+              "line": 56,
+              "column": 7
+            }
+          ],
+          "timestamp": "2024-12-07T05:03:00.000Z",
+          "level": "fatal",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "619c68a5ced01338"
+        },
+        {
+          "id": "error-1765101425035-17",
+          "message": "Error: Gateway timeout",
+          "stackTrace": [
+            {
+              "function": "PaymentService.process",
+              "file": "payment.js",
+              "line": 120,
+              "column": 18
+            },
+            {
+              "function": "CheckoutController.complete",
+              "file": "checkout.js",
+              "line": 89,
+              "column": 12
+            },
+            {
+              "function": "Router.handle",
+              "file": "router.js",
+              "line": 56,
+              "column": 7
+            }
+          ],
+          "timestamp": "2025-12-07T09:57:05.036Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "4a5e694f1774bb8e"
+        }
+      ],
+      "commonFingerprint": "0c988fb0999482bb",
+      "representativeError": {
+        "id": "error-1765101425035-17",
+        "message": "Error: Gateway timeout",
+        "stackTrace": [
+          {
+            "function": "PaymentService.process",
+            "file": "payment.js",
+            "line": 120,
+            "column": 18
+          },
+          {
+            "function": "CheckoutController.complete",
+            "file": "checkout.js",
+            "line": 89,
+            "column": 12
+          },
+          {
+            "function": "Router.handle",
+            "file": "router.js",
+            "line": 56,
+            "column": 7
+          }
+        ],
+        "timestamp": "2025-12-07T09:57:05.036Z",
+        "level": "error",
+        "sourceType": "test",
+        "context": {
+          "metadata": {}
+        },
+        "fingerprint": "4a5e694f1774bb8e"
+      },
+      "count": 2
+    },
+    {
+      "id": "e88d30b4148e5db5",
+      "label": "[2x] Error: Authentication failed (in auth.js)",
+      "errors": [
+        {
+          "id": "error-1765101425034-6",
+          "message": "Error 2: Authentication Failed",
+          "stackTrace": [
+            {
+              "function": "AuthService.verify",
+              "file": "auth.js",
+              "line": 78,
+              "column": 15
+            },
+            {
+              "function": "Middleware.authenticate",
+              "file": "middleware.js",
+              "line": 34,
+              "column": 10
+            },
+            {
+              "function": "Router.handle",
+              "file": "router.js",
+              "line": 56,
+              "column": 7
+            }
+          ],
+          "timestamp": "2024-12-07T05:01:00.000Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "ad1403db189d6d33"
+        },
+        {
+          "id": "error-1765101425034-9",
+          "message": "Error: Authentication failed",
+          "stackTrace": [
+            {
+              "function": "AuthService.verify",
+              "file": "auth.js",
+              "line": 78,
+              "column": 15
+            },
+            {
+              "function": "Middleware.authenticate",
+              "file": "middleware.js",
+              "line": 34,
+              "column": 10
+            },
+            {
+              "function": "Router.handle",
+              "file": "router.js",
+              "line": 56,
+              "column": 7
+            }
+          ],
+          "timestamp": "2025-12-07T09:57:05.034Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "334a707dafcc8a84"
+        }
+      ],
+      "commonFingerprint": "6029c3600542f694",
+      "representativeError": {
+        "id": "error-1765101425034-9",
+        "message": "Error: Authentication failed",
+        "stackTrace": [
+          {
+            "function": "AuthService.verify",
+            "file": "auth.js",
+            "line": 78,
+            "column": 15
+          },
+          {
+            "function": "Middleware.authenticate",
+            "file": "middleware.js",
+            "line": 34,
+            "column": 10
+          },
+          {
+            "function": "Router.handle",
+            "file": "router.js",
+            "line": 56,
+            "column": 7
+          }
+        ],
+        "timestamp": "2025-12-07T09:57:05.034Z",
+        "level": "error",
+        "sourceType": "test",
+        "context": {
+          "metadata": {}
+        },
+        "fingerprint": "334a707dafcc8a84"
+      },
+      "count": 2
+    },
+    {
+      "id": "20b577bf5f1ece51",
+      "label": "[4x] Error: Connection timeout (in database.js)",
+      "errors": [
+        {
+          "id": "error-1765101425033-2",
+          "message": "Error 1: Database Connection Failed",
+          "stackTrace": [
+            {
+              "function": "Database.connect",
+              "file": "database.js",
+              "line": 45,
+              "column": 12
+            },
+            {
+              "function": "Server.start",
+              "file": "server.js",
+              "line": 23,
+              "column": 8
+            },
+            {
+              "function": "main",
+              "file": "index.js",
+              "line": 10,
+              "column": 5
+            }
+          ],
+          "timestamp": "2024-12-07T05:00:00.000Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "337b5d2b0f30e171"
+        },
+        {
+          "id": "error-1765101425035-10",
+          "message": "Error 3: Database Connection Failed",
+          "stackTrace": [
+            {
+              "function": "Database.connect",
+              "file": "database.js",
+              "line": 45,
+              "column": 12
+            },
+            {
+              "function": "Server.start",
+              "file": "server.js",
+              "line": 23,
+              "column": 8
+            },
+            {
+              "function": "main",
+              "file": "index.js",
+              "line": 10,
+              "column": 5
+            }
+          ],
+          "timestamp": "2024-12-07T05:02:00.000Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "337b5d2b0f30e171"
+        },
+        {
+          "id": "error-1765101425034-5",
+          "message": "Error: Connection timeout",
+          "stackTrace": [
+            {
+              "function": "Database.connect",
+              "file": "database.js",
+              "line": 45,
+              "column": 12
+            },
+            {
+              "function": "Server.start",
+              "file": "server.js",
+              "line": 23,
+              "column": 8
+            },
+            {
+              "function": "main",
+              "file": "index.js",
+              "line": 10,
+              "column": 5
+            }
+          ],
+          "timestamp": "2025-12-07T09:57:05.034Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "457cf74b32670692"
+        },
+        {
+          "id": "error-1765101425035-13",
+          "message": "Error: Connection timeout",
+          "stackTrace": [
+            {
+              "function": "Database.connect",
+              "file": "database.js",
+              "line": 45,
+              "column": 12
+            },
+            {
+              "function": "Server.start",
+              "file": "server.js",
+              "line": 23,
+              "column": 8
+            },
+            {
+              "function": "main",
+              "file": "index.js",
+              "line": 10,
+              "column": 5
+            }
+          ],
+          "timestamp": "2025-12-07T09:57:05.035Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "457cf74b32670692"
+        }
+      ],
+      "commonFingerprint": "b556d5a8d42efdb3",
+      "representativeError": {
+        "id": "error-1765101425035-13",
+        "message": "Error: Connection timeout",
+        "stackTrace": [
+          {
+            "function": "Database.connect",
+            "file": "database.js",
+            "line": 45,
+            "column": 12
+          },
+          {
+            "function": "Server.start",
+            "file": "server.js",
+            "line": 23,
+            "column": 8
+          },
+          {
+            "function": "main",
+            "file": "index.js",
+            "line": 10,
+            "column": 5
+          }
+        ],
+        "timestamp": "2025-12-07T09:57:05.035Z",
+        "level": "error",
+        "sourceType": "test",
+        "context": {
+          "metadata": {}
+        },
+        "fingerprint": "457cf74b32670692"
+      },
+      "count": 4
+    },
+    {
+      "id": "59e7af52176f821f",
+      "label": "[3x] error",
+      "errors": [
+        {
+          "id": "error-1765101425033-4",
+          "message": "error",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.033Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "a26323950ddc1a58"
+        },
+        {
+          "id": "error-1765101425034-8",
+          "message": "error",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.034Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "a26323950ddc1a58"
+        },
+        {
+          "id": "error-1765101425035-12",
+          "message": "error",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.035Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "a26323950ddc1a58"
+        }
+      ],
+      "commonFingerprint": "a26323950ddc1a58",
+      "representativeError": {
+        "id": "error-1765101425035-12",
+        "message": "error",
+        "stackTrace": [],
+        "timestamp": "2025-12-07T09:57:05.035Z",
+        "level": "error",
+        "sourceType": "test",
+        "context": {
+          "metadata": {}
+        },
+        "fingerprint": "a26323950ddc1a58"
+      },
+      "count": 3
+    },
+    {
+      "id": "7b365f3a0be68705",
+      "label": "Application Error Report",
+      "errors": [
+        {
+          "id": "error-1765101425027-1",
+          "message": "Application Error Report",
+          "stackTrace": [],
+          "timestamp": "2025-12-07T09:57:05.028Z",
+          "level": "error",
+          "sourceType": "test",
+          "context": {
+            "metadata": {}
+          },
+          "fingerprint": "3d8c873d631a5183"
+        }
+      ],
+      "commonFingerprint": "3d8c873d631a5183",
+      "representativeError": {
+        "id": "error-1765101425027-1",
+        "message": "Application Error Report",
+        "stackTrace": [],
+        "timestamp": "2025-12-07T09:57:05.028Z",
+        "level": "error",
+        "sourceType": "test",
+        "context": {
+          "metadata": {}
+        },
+        "fingerprint": "3d8c873d631a5183"
+      },
+      "count": 1
+    }
+  ],
+  "patterns": [
+    {
+      "id": "8bacbb3eb0b73e85",
+      "type": "temporal",
+      "description": "Spike of 13 errors across 6 groups within 0s",
+      "evidence": [
+        {
+          "groupId": "7b365f3a0be68705",
+          "errorIds": [
+            "error-1765101425027-1"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "ea457e403b2f5bed",
+          "errorIds": [
+            "error-1765101425033-3",
+            "error-1765101425034-7",
+            "error-1765101425035-11",
+            "error-1765101425035-15",
+            "error-1765101425035-16"
+          ],
+          "description": "5 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "59e7af52176f821f",
+          "errorIds": [
+            "error-1765101425033-4",
+            "error-1765101425034-8",
+            "error-1765101425035-12"
+          ],
+          "description": "3 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "20b577bf5f1ece51",
+          "errorIds": [
+            "error-1765101425034-5",
+            "error-1765101425035-13"
+          ],
+          "description": "2 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "e88d30b4148e5db5",
+          "errorIds": [
+            "error-1765101425034-9"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "efefe5711ed2e65f",
+          "errorIds": [
+            "error-1765101425035-17"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        }
+      ],
+      "significance": 1,
+      "affectedGroups": [
+        "7b365f3a0be68705",
+        "ea457e403b2f5bed",
+        "59e7af52176f821f",
+        "20b577bf5f1ece51",
+        "e88d30b4148e5db5",
+        "efefe5711ed2e65f"
+      ]
+    },
+    {
+      "id": "b8369c6922852a8a",
+      "type": "temporal",
+      "description": "Spike of 4 errors across 3 groups within 180s",
+      "evidence": [
+        {
+          "groupId": "20b577bf5f1ece51",
+          "errorIds": [
+            "error-1765101425033-2",
+            "error-1765101425035-10"
+          ],
+          "description": "2 error(s) occurred between 2024-12-07T05:00:00.000Z and 2024-12-07T05:03:00.000Z"
+        },
+        {
+          "groupId": "e88d30b4148e5db5",
+          "errorIds": [
+            "error-1765101425034-6"
+          ],
+          "description": "1 error(s) occurred between 2024-12-07T05:00:00.000Z and 2024-12-07T05:03:00.000Z"
+        },
+        {
+          "groupId": "efefe5711ed2e65f",
+          "errorIds": [
+            "error-1765101425035-14"
+          ],
+          "description": "1 error(s) occurred between 2024-12-07T05:00:00.000Z and 2024-12-07T05:03:00.000Z"
+        }
+      ],
+      "significance": 0.48,
+      "affectedGroups": [
+        "20b577bf5f1ece51",
+        "e88d30b4148e5db5",
+        "efefe5711ed2e65f"
+      ]
+    },
+    {
+      "id": "8d58585f5b81e1e2",
+      "type": "cascading",
+      "description": "Potential cascading failure: Application Error Report may have triggered 2 subsequent failures",
+      "evidence": [
+        {
+          "groupId": "7b365f3a0be68705",
+          "errorIds": [
+            "error-1765101425027-1"
+          ],
+          "description": "Primary failure: Application Error Report"
+        },
+        {
+          "groupId": "ea457e403b2f5bed",
+          "errorIds": [
+            "error-1765101425033-3",
+            "error-1765101425035-11",
+            "error-1765101425034-7",
+            "error-1765101425035-15",
+            "error-1765101425035-16"
+          ],
+          "description": "Cascaded failure: [5x] Error 3: Database Connection Failed"
+        },
+        {
+          "groupId": "59e7af52176f821f",
+          "errorIds": [
+            "error-1765101425033-4",
+            "error-1765101425034-8",
+            "error-1765101425035-12"
+          ],
+          "description": "Cascaded failure: [3x] error"
+        }
+      ],
+      "significance": 0.36,
+      "affectedGroups": [
+        "7b365f3a0be68705",
+        "ea457e403b2f5bed",
+        "59e7af52176f821f"
+      ]
+    },
+    {
+      "id": "1781c317873ae050",
+      "type": "cascading",
+      "description": "Potential cascading failure: [4x] Error: Connection timeout (in database.js) may have triggered 2 subsequent failures",
+      "evidence": [
+        {
+          "groupId": "20b577bf5f1ece51",
+          "errorIds": [
+            "error-1765101425033-2",
+            "error-1765101425035-10",
+            "error-1765101425034-5",
+            "error-1765101425035-13"
+          ],
+          "description": "Primary failure: [4x] Error: Connection timeout (in database.js)"
+        },
+        {
+          "groupId": "e88d30b4148e5db5",
+          "errorIds": [
+            "error-1765101425034-6",
+            "error-1765101425034-9"
+          ],
+          "description": "Cascaded failure: [2x] Error: Authentication failed (in auth.js)"
+        },
+        {
+          "groupId": "efefe5711ed2e65f",
+          "errorIds": [
+            "error-1765101425035-14",
+            "error-1765101425035-17"
+          ],
+          "description": "Cascaded failure: [2x] Error: Gateway timeout (in payment.js)"
+        }
+      ],
+      "significance": 0.3466666666666667,
+      "affectedGroups": [
+        "20b577bf5f1ece51",
+        "e88d30b4148e5db5",
+        "efefe5711ed2e65f"
+      ]
+    }
+  ],
+  "rootCauses": [
+    {
+      "id": "4baa42b220a22175",
+      "hypothesis": "Recent deployment or configuration change caused multiple failures",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "groupId": "7b365f3a0be68705",
+          "errorIds": [
+            "error-1765101425027-1"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "ea457e403b2f5bed",
+          "errorIds": [
+            "error-1765101425033-3",
+            "error-1765101425034-7",
+            "error-1765101425035-11",
+            "error-1765101425035-15",
+            "error-1765101425035-16"
+          ],
+          "description": "5 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "59e7af52176f821f",
+          "errorIds": [
+            "error-1765101425033-4",
+            "error-1765101425034-8",
+            "error-1765101425035-12"
+          ],
+          "description": "3 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "20b577bf5f1ece51",
+          "errorIds": [
+            "error-1765101425034-5",
+            "error-1765101425035-13"
+          ],
+          "description": "2 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "e88d30b4148e5db5",
+          "errorIds": [
+            "error-1765101425034-9"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "efefe5711ed2e65f",
+          "errorIds": [
+            "error-1765101425035-17"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        }
+      ],
+      "affectedGroups": [
+        "7b365f3a0be68705",
+        "ea457e403b2f5bed",
+        "59e7af52176f821f",
+        "20b577bf5f1ece51",
+        "e88d30b4148e5db5",
+        "efefe5711ed2e65f"
+      ],
+      "suggestedActions": [
+        "Review recent deployments and rollback if necessary",
+        "Check configuration changes",
+        "Verify infrastructure changes"
+      ]
+    },
+    {
+      "id": "77d0324df20e45ee",
+      "hypothesis": "Primary failure triggered 2 cascading failures",
+      "confidence": 0.7999999999999999,
+      "evidence": [
+        {
+          "groupId": "7b365f3a0be68705",
+          "errorIds": [
+            "error-1765101425027-1"
+          ],
+          "description": "Primary failure: Application Error Report"
+        },
+        {
+          "groupId": "ea457e403b2f5bed",
+          "errorIds": [
+            "error-1765101425033-3",
+            "error-1765101425035-11",
+            "error-1765101425034-7",
+            "error-1765101425035-15",
+            "error-1765101425035-16"
+          ],
+          "description": "Cascaded failure: [5x] Error 3: Database Connection Failed"
+        },
+        {
+          "groupId": "59e7af52176f821f",
+          "errorIds": [
+            "error-1765101425033-4",
+            "error-1765101425034-8",
+            "error-1765101425035-12"
+          ],
+          "description": "Cascaded failure: [3x] error"
+        }
+      ],
+      "affectedGroups": [
+        "7b365f3a0be68705",
+        "ea457e403b2f5bed",
+        "59e7af52176f821f"
+      ],
+      "suggestedActions": [
+        "Focus on resolving the primary failure first",
+        "Implement circuit breakers to prevent cascading",
+        "Add retry logic with exponential backoff",
+        "Improve error isolation between components"
+      ]
+    },
+    {
+      "id": "77d0324df20e45ee",
+      "hypothesis": "Primary failure triggered 2 cascading failures",
+      "confidence": 0.7999999999999999,
+      "evidence": [
+        {
+          "groupId": "20b577bf5f1ece51",
+          "errorIds": [
+            "error-1765101425033-2",
+            "error-1765101425035-10",
+            "error-1765101425034-5",
+            "error-1765101425035-13"
+          ],
+          "description": "Primary failure: [4x] Error: Connection timeout (in database.js)"
+        },
+        {
+          "groupId": "e88d30b4148e5db5",
+          "errorIds": [
+            "error-1765101425034-6",
+            "error-1765101425034-9"
+          ],
+          "description": "Cascaded failure: [2x] Error: Authentication failed (in auth.js)"
+        },
+        {
+          "groupId": "efefe5711ed2e65f",
+          "errorIds": [
+            "error-1765101425035-14",
+            "error-1765101425035-17"
+          ],
+          "description": "Cascaded failure: [2x] Error: Gateway timeout (in payment.js)"
+        }
+      ],
+      "affectedGroups": [
+        "20b577bf5f1ece51",
+        "e88d30b4148e5db5",
+        "efefe5711ed2e65f"
+      ],
+      "suggestedActions": [
+        "Focus on resolving the primary failure first",
+        "Implement circuit breakers to prevent cascading",
+        "Add retry logic with exponential backoff",
+        "Improve error isolation between components"
+      ]
+    },
+    {
+      "id": "22471867918f7a24",
+      "hypothesis": "Resource exhaustion or capacity issue during spike",
+      "confidence": 0.76,
+      "evidence": [
+        {
+          "groupId": "7b365f3a0be68705",
+          "errorIds": [
+            "error-1765101425027-1"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "ea457e403b2f5bed",
+          "errorIds": [
+            "error-1765101425033-3",
+            "error-1765101425034-7",
+            "error-1765101425035-11",
+            "error-1765101425035-15",
+            "error-1765101425035-16"
+          ],
+          "description": "5 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "59e7af52176f821f",
+          "errorIds": [
+            "error-1765101425033-4",
+            "error-1765101425034-8",
+            "error-1765101425035-12"
+          ],
+          "description": "3 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "20b577bf5f1ece51",
+          "errorIds": [
+            "error-1765101425034-5",
+            "error-1765101425035-13"
+          ],
+          "description": "2 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "e88d30b4148e5db5",
+          "errorIds": [
+            "error-1765101425034-9"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        },
+        {
+          "groupId": "efefe5711ed2e65f",
+          "errorIds": [
+            "error-1765101425035-17"
+          ],
+          "description": "1 error(s) occurred between 2025-12-07T09:57:05.028Z and 2025-12-07T09:57:05.036Z"
+        }
+      ],
+      "affectedGroups": [
+        "7b365f3a0be68705",
+        "ea457e403b2f5bed",
+        "59e7af52176f821f",
+        "20b577bf5f1ece51",
+        "e88d30b4148e5db5",
+        "efefe5711ed2e65f"
+      ],
+      "suggestedActions": [
+        "Check system resource utilization (CPU, memory, disk)",
+        "Review connection pool limits",
+        "Analyze traffic patterns during the spike"
+      ]
+    }
+  ],
+  "scorings": {
+    "7b365f3a0be68705": {
+      "severity": "medium",
+      "priority": "P2",
+      "factors": [
+        {
+          "name": "Frequency",
+          "value": 0.1,
+          "weight": 0.3,
+          "description": "Error occurred 1 time(s)"
+        },
+        {
+          "name": "Error Level",
+          "value": 0.7,
+          "weight": 0.25,
+          "description": "Based on error severity levels in the group"
+        },
+        {
+          "name": "Pattern Involvement",
+          "value": 0.6,
+          "weight": 0.2,
+          "description": "Involved in 2 pattern(s)"
+        },
+        {
+          "name": "Affected Users",
+          "value": 0.2,
+          "weight": 0.15,
+          "description": "Estimated impact on users"
+        },
+        {
+          "name": "Criticality",
+          "value": 0.5,
+          "weight": 0.1,
+          "description": "Based on affected components and context"
+        }
+      ],
+      "needsManualReview": true
+    },
+    "20b577bf5f1ece51": {
+      "severity": "medium",
+      "priority": "P2",
+      "factors": [
+        {
+          "name": "Frequency",
+          "value": 0.3,
+          "weight": 0.3,
+          "description": "Error occurred 4 time(s)"
+        },
+        {
+          "name": "Error Level",
+          "value": 0.7,
+          "weight": 0.25,
+          "description": "Based on error severity levels in the group"
+        },
+        {
+          "name": "Pattern Involvement",
+          "value": 0.8,
+          "weight": 0.2,
+          "description": "Involved in 3 pattern(s)"
+        },
+        {
+          "name": "Affected Users",
+          "value": 0.4,
+          "weight": 0.15,
+          "description": "Estimated impact on users"
+        },
+        {
+          "name": "Criticality",
+          "value": 0.5,
+          "weight": 0.1,
+          "description": "Based on affected components and context"
+        }
+      ],
+      "needsManualReview": false
+    },
+    "ea457e403b2f5bed": {
+      "severity": "medium",
+      "priority": "P2",
+      "factors": [
+        {
+          "name": "Frequency",
+          "value": 0.3,
+          "weight": 0.3,
+          "description": "Error occurred 5 time(s)"
+        },
+        {
+          "name": "Error Level",
+          "value": 0.7,
+          "weight": 0.25,
+          "description": "Based on error severity levels in the group"
+        },
+        {
+          "name": "Pattern Involvement",
+          "value": 0.6,
+          "weight": 0.2,
+          "description": "Involved in 2 pattern(s)"
+        },
+        {
+          "name": "Affected Users",
+          "value": 0.4,
+          "weight": 0.15,
+          "description": "Estimated impact on users"
+        },
+        {
+          "name": "Criticality",
+          "value": 0.5,
+          "weight": 0.1,
+          "description": "Based on affected components and context"
+        }
+      ],
+      "needsManualReview": false
+    },
+    "59e7af52176f821f": {
+      "severity": "medium",
+      "priority": "P2",
+      "factors": [
+        {
+          "name": "Frequency",
+          "value": 0.3,
+          "weight": 0.3,
+          "description": "Error occurred 3 time(s)"
+        },
+        {
+          "name": "Error Level",
+          "value": 0.7,
+          "weight": 0.25,
+          "description": "Based on error severity levels in the group"
+        },
+        {
+          "name": "Pattern Involvement",
+          "value": 0.6,
+          "weight": 0.2,
+          "description": "Involved in 2 pattern(s)"
+        },
+        {
+          "name": "Affected Users",
+          "value": 0.4,
+          "weight": 0.15,
+          "description": "Estimated impact on users"
+        },
+        {
+          "name": "Criticality",
+          "value": 0.5,
+          "weight": 0.1,
+          "description": "Based on affected components and context"
+        }
+      ],
+      "needsManualReview": false
+    },
+    "e88d30b4148e5db5": {
+      "severity": "medium",
+      "priority": "P2",
+      "factors": [
+        {
+          "name": "Frequency",
+          "value": 0.3,
+          "weight": 0.3,
+          "description": "Error occurred 2 time(s)"
+        },
+        {
+          "name": "Error Level",
+          "value": 0.7,
+          "weight": 0.25,
+          "description": "Based on error severity levels in the group"
+        },
+        {
+          "name": "Pattern Involvement",
+          "value": 0.8,
+          "weight": 0.2,
+          "description": "Involved in 3 pattern(s)"
+        },
+        {
+          "name": "Affected Users",
+          "value": 0.4,
+          "weight": 0.15,
+          "description": "Estimated impact on users"
+        },
+        {
+          "name": "Criticality",
+          "value": 0.9,
+          "weight": 0.1,
+          "description": "Based on affected components and context"
+        }
+      ],
+      "needsManualReview": false
+    },
+    "efefe5711ed2e65f": {
+      "severity": "medium",
+      "priority": "P2",
+      "factors": [
+        {
+          "name": "Frequency",
+          "value": 0.3,
+          "weight": 0.3,
+          "description": "Error occurred 2 time(s)"
+        },
+        {
+          "name": "Error Level",
+          "value": 0.85,
+          "weight": 0.25,
+          "description": "Based on error severity levels in the group"
+        },
+        {
+          "name": "Pattern Involvement",
+          "value": 0.8,
+          "weight": 0.2,
+          "description": "Involved in 3 pattern(s)"
+        },
+        {
+          "name": "Affected Users",
+          "value": 0.4,
+          "weight": 0.15,
+          "description": "Estimated impact on users"
+        },
+        {
+          "name": "Criticality",
+          "value": 0.5,
+          "weight": 0.1,
+          "description": "Based on affected components and context"
+        }
+      ],
+      "needsManualReview": false
+    }
+  },
+  "impacts": {
+    "7b365f3a0be68705": {
+      "categories": [
+        "operational"
+      ],
+      "overallImpact": "moderate",
+      "quantitativeEstimate": {
+        "affectedUsers": 0.7
+      },
+      "description": "Moderate impact on business operations. Affects: operational systems and services.",
+      "isUnknown": false
+    },
+    "20b577bf5f1ece51": {
+      "categories": [
+        "operational",
+        "user_experience"
+      ],
+      "overallImpact": "moderate",
+      "quantitativeEstimate": {
+        "affectedUsers": 2.8,
+        "downtime": 525897
+      },
+      "description": "Moderate impact on business operations. Affects: operational systems and services, user experience (4 affected instances).",
+      "isUnknown": false
+    },
+    "ea457e403b2f5bed": {
+      "categories": [
+        "operational",
+        "security",
+        "revenue",
+        "user_experience"
+      ],
+      "overallImpact": "severe",
+      "quantitativeEstimate": {
+        "affectedUsers": 3.5,
+        "estimatedRevenueLoss": 17.5,
+        "downtime": 0
+      },
+      "description": "Severe impact on business operations. Affects: operational systems and services, security and access control, revenue-generating operations, user experience (5 affected instances).",
+      "isUnknown": false
+    },
+    "59e7af52176f821f": {
+      "categories": [
+        "operational"
+      ],
+      "overallImpact": "moderate",
+      "quantitativeEstimate": {
+        "affectedUsers": 2.0999999999999996,
+        "downtime": 0
+      },
+      "description": "Moderate impact on business operations. Affects: operational systems and services.",
+      "isUnknown": false
+    },
+    "e88d30b4148e5db5": {
+      "categories": [
+        "security"
+      ],
+      "overallImpact": "significant",
+      "quantitativeEstimate": {
+        "affectedUsers": 1.4,
+        "downtime": 525896
+      },
+      "description": "Significant impact on business operations. Affects: security and access control.",
+      "isUnknown": false
+    },
+    "efefe5711ed2e65f": {
+      "categories": [
+        "revenue",
+        "user_experience"
+      ],
+      "overallImpact": "significant",
+      "quantitativeEstimate": {
+        "affectedUsers": 1.4,
+        "estimatedRevenueLoss": 7,
+        "downtime": 525894
+      },
+      "description": "Significant impact on business operations. Affects: revenue-generating operations, user experience (2 affected instances).",
+      "isUnknown": false
+    }
+  },
+  "weightages": {
+    "7b365f3a0be68705": {
+      "total": 48,
+      "components": [
+        {
+          "name": "Severity",
+          "value": 0.5,
+          "weight": 0.35,
+          "contribution": 17.5
+        },
+        {
+          "name": "Frequency",
+          "value": 0.1,
+          "weight": 0.25,
+          "contribution": 2.5
+        },
+        {
+          "name": "Business Impact",
+          "value": 0.6000000000000001,
+          "weight": 0.3,
+          "contribution": 18.000000000000004
+        },
+        {
+          "name": "Recency",
+          "value": 1,
+          "weight": 0.1,
+          "contribution": 10
+        }
+      ]
+    },
+    "20b577bf5f1ece51": {
+      "total": 55.75,
+      "components": [
+        {
+          "name": "Severity",
+          "value": 0.5,
+          "weight": 0.35,
+          "contribution": 17.5
+        },
+        {
+          "name": "Frequency",
+          "value": 0.35,
+          "weight": 0.25,
+          "contribution": 8.75
+        },
+        {
+          "name": "Business Impact",
+          "value": 0.65,
+          "weight": 0.3,
+          "contribution": 19.5
+        },
+        {
+          "name": "Recency",
+          "value": 1,
+          "weight": 0.1,
+          "contribution": 10
+        }
+      ]
+    },
+    "ea457e403b2f5bed": {
+      "total": 66.25,
+      "components": [
+        {
+          "name": "Severity",
+          "value": 0.5,
+          "weight": 0.35,
+          "contribution": 17.5
+        },
+        {
+          "name": "Frequency",
+          "value": 0.35,
+          "weight": 0.25,
+          "contribution": 8.75
+        },
+        {
+          "name": "Business Impact",
+          "value": 1,
+          "weight": 0.3,
+          "contribution": 30
+        },
+        {
+          "name": "Recency",
+          "value": 1,
+          "weight": 0.1,
+          "contribution": 10
+        }
+      ]
+    },
+    "59e7af52176f821f": {
+      "total": 54.25,
+      "components": [
+        {
+          "name": "Severity",
+          "value": 0.5,
+          "weight": 0.35,
+          "contribution": 17.5
+        },
+        {
+          "name": "Frequency",
+          "value": 0.35,
+          "weight": 0.25,
+          "contribution": 8.75
+        },
+        {
+          "name": "Business Impact",
+          "value": 0.6000000000000001,
+          "weight": 0.3,
+          "contribution": 18.000000000000004
+        },
+        {
+          "name": "Recency",
+          "value": 1,
+          "weight": 0.1,
+          "contribution": 10
+        }
+      ]
+    },
+    "e88d30b4148e5db5": {
+      "total": 58,
+      "components": [
+        {
+          "name": "Severity",
+          "value": 0.5,
+          "weight": 0.35,
+          "contribution": 17.5
+        },
+        {
+          "name": "Frequency",
+          "value": 0.2,
+          "weight": 0.25,
+          "contribution": 5
+        },
+        {
+          "name": "Business Impact",
+          "value": 0.8500000000000001,
+          "weight": 0.3,
+          "contribution": 25.5
+        },
+        {
+          "name": "Recency",
+          "value": 1,
+          "weight": 0.1,
+          "contribution": 10
+        }
+      ]
+    },
+    "efefe5711ed2e65f": {
+      "total": 59.5,
+      "components": [
+        {
+          "name": "Severity",
+          "value": 0.5,
+          "weight": 0.35,
+          "contribution": 17.5
+        },
+        {
+          "name": "Frequency",
+          "value": 0.2,
+          "weight": 0.25,
+          "contribution": 5
+        },
+        {
+          "name": "Business Impact",
+          "value": 0.9,
+          "weight": 0.3,
+          "contribution": 27
+        },
+        {
+          "name": "Recency",
+          "value": 1,
+          "weight": 0.1,
+          "contribution": 10
+        }
+      ]
+    }
+  }
+}
